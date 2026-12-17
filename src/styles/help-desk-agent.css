@@ -1,0 +1,154 @@
+.helpdesk-hero-lead {
+  color: var(--color-heading);
+  font-weight: var(--font-weight-semibold);
+}
+
+.helpdesk-preview__title { padding: 0; }
+.helpdesk-rail { display: none; }
+.helpdesk-page .service-float--request { max-inline-size: 10rem; }
+
+.helpdesk-conversation {
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-line-subtle);
+  border-radius: var(--radius-small);
+  background: var(--color-white);
+}
+
+.helpdesk-conversation__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-block-end: var(--border-width) solid var(--color-line-subtle);
+}
+
+.helpdesk-conversation__header small { display: block; font-size: var(--font-size-micro); }
+.helpdesk-conversation__header .status { margin-inline-start: auto; white-space: nowrap; }
+.helpdesk-conversation strong { color: var(--color-heading); }
+
+.helpdesk-avatar {
+  display: grid;
+  flex: none;
+  inline-size: var(--space-8);
+  block-size: var(--space-8);
+  place-items: center;
+  border-radius: var(--button-radius);
+  background: var(--color-lavender);
+  color: var(--color-primary-hover);
+  font-size: var(--font-size-micro);
+  font-weight: var(--font-weight-semibold);
+}
+
+.helpdesk-thread {
+  display: grid;
+  align-content: center;
+  gap: var(--space-3);
+  padding: clamp(var(--space-2), 2vw, var(--space-6));
+  min-block-size: 11rem;
+}
+
+.helpdesk-message {
+  display: grid;
+  gap: var(--space-1);
+  max-inline-size: min(88%, 37ch);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-line-subtle);
+  border-radius: var(--radius-small);
+  background: var(--color-tint);
+}
+
+.helpdesk-message--employee { justify-self: end; background: var(--color-lavender); }
+.helpdesk-message--agent { justify-self: start; }
+.helpdesk-message :is(strong, small) { display: flex; align-items: center; gap: var(--space-1); }
+.helpdesk-message small { color: var(--color-primary-hover); font-size: var(--font-size-micro); }
+.helpdesk-page .helpdesk-message svg { inline-size: var(--space-4); block-size: var(--space-4); color: var(--color-primary); }
+
+.helpdesk-features { padding-block-start: var(--section-space); }
+.helpdesk-feature--0 { background: linear-gradient(130deg, var(--color-sky-light), var(--color-tint)); }
+.helpdesk-feature--1 { background: linear-gradient(130deg, var(--color-lavender), var(--color-tint)); }
+.helpdesk-feature--2 { background: var(--gradient-support); }
+
+.helpdesk-example-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-1);
+  min-block-size: var(--button-min-height);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-hover);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.helpdesk-example-link:hover { text-decoration: underline; }
+.helpdesk-example-list { display: grid; gap: var(--space-2); }
+.helpdesk-example-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-line-subtle);
+  border-radius: var(--radius-small);
+  background: var(--color-white);
+}
+
+.helpdesk-example-list strong { color: var(--color-heading); }
+.helpdesk-example-list .status { margin-inline-start: auto; text-align: center; }
+.helpdesk-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.helpdesk-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.helpdesk-metrics > div, .helpdesk-chart {
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-line-subtle);
+  border-radius: var(--radius-small);
+  background: var(--color-white);
+}
+
+.helpdesk-metrics dt { font-size: var(--font-size-micro); }
+.helpdesk-metrics dd { margin-block-start: var(--space-1); color: var(--color-heading); font-weight: var(--font-weight-semibold); }
+.helpdesk-chart { display: grid; gap: var(--space-2); }
+.helpdesk-chart > div {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-1);
+  block-size: 6rem;
+  border-block-end: var(--border-width) solid var(--color-line-subtle);
+}
+
+.helpdesk-chart span {
+  block-size: var(--bar-height);
+  border-radius: var(--space-1) var(--space-1) 0 0;
+  background: linear-gradient(var(--color-lavender), var(--color-primary));
+}
+
+.helpdesk-page .service-band--cta .service-cta-preview { margin-block-end: calc(-1 * var(--space-4)); }
+.helpdesk-dialog { inline-size: min(calc(100% - var(--space-8)), 44rem); }
+.helpdesk-dialog .service-window { box-shadow: var(--shadow-card); }
+
+@media (min-width: 48em) {
+  .helpdesk-preview--hero { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 4fr); }
+  .helpdesk-preview--hero .helpdesk-thread { min-block-size: 16rem; }
+  .helpdesk-rail {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-secondary);
+    color: var(--color-white);
+  }
+
+  .helpdesk-rail span { display: flex; align-items: center; gap: var(--space-2); }
+  .helpdesk-rail span:first-of-type { color: var(--color-accent); }
+  .helpdesk-feature--reverse { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .helpdesk-feature--reverse > :first-child { grid-column: 2; grid-row: 1; }
+  .helpdesk-feature--reverse > :last-child { grid-column: 1; grid-row: 1; }
+  .helpdesk-metrics > div, .helpdesk-chart { padding: var(--space-3); }
+}

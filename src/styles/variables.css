@@ -1,0 +1,126 @@
+/* Custom media centralizes the breakpoints because var() only works in declarations. */
+@custom-media --tablet (width >= 48em);
+@custom-media --desktop (width >= 62em);
+@custom-media --wide (width >= 80em);
+
+:root {
+  /* Colors from TaskGo's published stylesheet. */
+  --color-primary: #6049e7;
+  --color-secondary: #0d062d;
+  --color-accent: #93d3fa;
+  --color-white: #fff;
+  --color-tint: #fafaff;
+  --color-background-alt: #f1f2f4;
+  --color-text: #4e4d53;
+  --color-border: #b7d1ea;
+  --color-shadow: #c7c7c717;
+
+  /* OneSuite roles and derived states. */
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 82%, var(--color-secondary));
+  --color-background: var(--color-white);
+  --color-card: var(--color-background);
+  --color-heading: var(--color-secondary);
+  --color-text-muted: color-mix(in srgb, var(--color-text) 87%, var(--color-white));
+  --color-on-primary: var(--color-white);
+  --color-focus: var(--color-primary);
+  --color-gradient-start: var(--color-tint);
+  --color-gradient-end: color-mix(in srgb, var(--color-accent) 28%, var(--color-white));
+  --gradient-surface: linear-gradient(125deg, var(--color-gradient-start), var(--color-gradient-end));
+
+  --font-family: 'Inter Tight', 'Segoe UI', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-size-h1: clamp(2.5rem, 1.73rem + 3.28vw, 4.5rem);
+  --font-size-h2: clamp(2.25rem, 1.82rem + 1.85vw, 3.375rem);
+  --font-size-h3: clamp(1.875rem, 1.63rem + 1.03vw, 2.5rem);
+  --font-size-split-heading: clamp(2.25rem, 1.95rem + 1.35vw, 3rem);
+  --font-size-h4: clamp(1.375rem, 1.33rem + 0.21vw, 1.5rem);
+  --font-size-h5: clamp(1.125rem, 1.08rem + 0.21vw, 1.25rem);
+  --font-size-h6: var(--font-size-h5);
+  --font-size-body: clamp(1rem, 0.95rem + 0.21vw, 1.125rem);
+  --font-size-lead: var(--font-size-h5);
+  --font-size-small: clamp(0.875rem, 0.83rem + 0.21vw, 1rem);
+  --font-size-nav: var(--font-size-small);
+  --font-size-button: var(--font-size-body);
+  --font-size-label: var(--font-size-small);
+  --line-height-display: 1.1;
+  --line-height-heading: 1.2;
+  --line-height-body: 1.5;
+  --letter-spacing-heading: -0.02em;
+  --letter-spacing-label: 0.04em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --container-max: 84.375rem;
+  --container-padding: clamp(var(--space-4), 3vw, var(--space-8));
+  --measure: 62ch;
+  --section-space: clamp(2.1875rem, 1.35rem + 3.59vw, 4.375rem);
+  --grid-gap: clamp(var(--space-4), 2.2vw, 1.875rem);
+  --border-width: 1px;
+  --radius-small: var(--space-2);
+
+  --button-radius: 3.75rem;
+  --button-min-height: 2.75rem;
+  --button-padding-inline: 1.5625rem;
+  --button-padding-block: clamp(var(--space-3), 1.5vw, var(--space-5));
+  --button-disabled-opacity: 0.58;
+  --card-radius: clamp(var(--space-4), 2vw, var(--space-5));
+  --card-padding: var(--grid-gap);
+  --shadow-card: 0 var(--space-1) var(--space-4) var(--color-shadow);
+  --shadow-card-hover: 0 var(--space-2) var(--space-8) var(--color-shadow);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: var(--space-1);
+  --transition-duration: 350ms;
+  --transition-easing: ease;
+  --transition: var(--transition-duration) var(--transition-easing);
+  --hover-lift: calc(-1 * var(--space-1));
+
+  --color-lavender: color-mix(in srgb, var(--color-primary) 10%, var(--color-white));
+  --color-sky-light: color-mix(in srgb, var(--color-accent) 24%, var(--color-white));
+  --color-mint: #147258;
+  --color-mint-light: #e2f5ee;
+  --color-amber: #8a580d;
+  --color-amber-light: #fff0dc;
+  --color-blue: #175c8a;
+  --color-line-subtle: color-mix(in srgb, var(--color-border) 45%, var(--color-tint));
+  --color-shadow-ink: color-mix(in srgb, var(--color-secondary) 14%, transparent);
+  --color-glass: color-mix(in srgb, var(--color-white) 86%, transparent);
+  --gradient-hero: radial-gradient(ellipse at 13% 73%, color-mix(in srgb, var(--color-accent) 64%, transparent), transparent 52%),
+    radial-gradient(ellipse at 84% 87%, color-mix(in srgb, var(--color-primary) 42%, transparent), transparent 61%),
+    radial-gradient(ellipse at 46% 103%, var(--color-accent), transparent 60%),
+    linear-gradient(180deg, var(--color-tint), var(--color-lavender));
+  --gradient-support: radial-gradient(ellipse at 0% 18%, var(--color-lavender), transparent 65%),
+    radial-gradient(ellipse at 95% 85%, var(--color-mint-light), transparent 65%), var(--color-tint);
+  --gradient-feature: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-border) 61%, var(--color-lavender)), transparent 72%), var(--color-background-alt);
+  --gradient-orbit: radial-gradient(ellipse at center, var(--color-lavender), var(--color-sky-light) 30%, transparent 72%);
+  --gradient-cta: radial-gradient(ellipse at 16% 100%, color-mix(in srgb, var(--color-primary) 36%, transparent), transparent 56%),
+    radial-gradient(ellipse at 88% 0%, color-mix(in srgb, var(--color-primary) 37%, transparent), transparent 55%),
+    radial-gradient(ellipse at 50% 46%, var(--color-sky-light), transparent 70%),
+    linear-gradient(130deg, color-mix(in srgb, var(--color-border) 51%, var(--color-tint)), var(--color-lavender));
+  --shadow-panel: 0 var(--space-5) var(--space-16) var(--color-shadow-ink);
+  --radius-panel: clamp(var(--space-4), 2.2vw, var(--space-8));
+  --header-height: clamp(4.25rem, 7.2vw, 6.5rem);
+  --page-edge: clamp(var(--space-1), .7vw, var(--space-3));
+  --section-gap: clamp(var(--space-6), 4vw, var(--space-12));
+  --font-size-micro: 0.75rem;
+  --font-size-brand: clamp(1.375rem, 1.12rem + 1.1vw, 2rem);
+  --icon-size: 1.25rem;
+  --icon-tile: 2.625rem;
+  --motion-entrance: 1000ms;
+  --motion-stagger: 65ms;
+  --motion-nav-hover: 200ms;
+  --motion-detail-hover: 300ms;
+  --motion-button-sweep: 700ms;
+  --motion-marquee: 40s;
+  --ease-out-quad: cubic-bezier(.25, .46, .45, .94);
+}
