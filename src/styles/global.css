@@ -26,6 +26,7 @@
 
   :where(button, input, select, textarea) {
     font: inherit;
+    letter-spacing: inherit;
     color: inherit;
   }
 
@@ -87,7 +88,7 @@
     display: inline-flex;
     min-block-size: var(--button-min-height);
     max-inline-size: 100%;
-    padding: var(--button-padding-block) var(--button-padding-inline);
+    padding: var(--space-3) var(--space-8);
     align-items: center;
     justify-content: center;
     border: var(--border-width) solid var(--button-border);
@@ -95,8 +96,9 @@
     background-color: var(--button-surface);
     color: var(--button-ink);
     font-size: var(--font-size-button);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-heading);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-small);
+    letter-spacing: var(--letter-spacing-nav);
     text-align: center;
     text-decoration: none;
     cursor: pointer;
@@ -116,7 +118,7 @@
   }
 
   .card {
-    padding: var(--card-padding);
+    padding: var(--space-8);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--card-radius);
     background: var(--color-card);

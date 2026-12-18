@@ -66,7 +66,7 @@
   overflow: hidden;
   border-color: var(--service-border);
   background: var(--color-tint);
-  box-shadow: var(--shadow-panel);
+  /* box-shadow: var(--shadow-panel); */
   color: var(--color-text);
   font-size: var(--font-size-small);
 }
@@ -92,7 +92,7 @@
   display: grid;
   gap: var(--space-3);
   min-inline-size: 0;
-  padding: clamp(var(--space-3), 2vw, var(--space-6));
+  padding: var(--workspace-padding);
 }
 
 .service-stats {
@@ -113,12 +113,12 @@
   justify-items: start;
   align-content: start;
   gap: var(--space-1);
-  padding: clamp(var(--space-2), 1.2vw, var(--space-4));
+  padding: var(--space-2);
 }
 
 .service-stats .icon-tile { --icon-tile: var(--space-8); }
-.service-stats dt { font-size: var(--font-size-micro); }
-.service-stats dd { color: var(--color-heading); font-size: var(--font-size-h4); font-weight: var(--font-weight-semibold); line-height: 1.1; }
+.service-stats dt { font-size: var(--font-size-micro); line-height: var(--line-height-micro); }
+.service-stats dd { color: var(--color-heading); font-size: var(--font-size-h4); font-weight: var(--font-weight-medium); line-height: 1; letter-spacing: var(--letter-spacing-heading); }
 .service-preview-grid { display: grid; gap: var(--space-3); }
 .service-preview-activity { display: none; }
 .service-widget-title { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); color: var(--color-heading); font-weight: var(--font-weight-semibold); }
@@ -128,6 +128,8 @@
   inline-size: 100%;
   border-collapse: collapse;
   text-align: start;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
   font-variant-numeric: tabular-nums;
 }
 
@@ -140,7 +142,6 @@
 .service-table thead th { background: var(--color-tint); color: var(--color-text); font-size: var(--font-size-micro); font-weight: var(--font-weight-medium); }
 .service-table tbody th { color: var(--color-heading); font-weight: var(--font-weight-medium); }
 .service-table :is(th, td):nth-child(n+3) { display: none; }
-.service-table .status { white-space: nowrap; }
 .service-record-id { display: block; color: var(--color-text); font-size: var(--font-size-micro); }
 .service-priority { color: var(--tone-ink); }
 .service-record-link { display: inline; padding: var(--space-1) 0; border: 0; color: var(--color-primary-hover); background: none; text-align: start; cursor: pointer; }
@@ -186,7 +187,7 @@
 .service-feature-card .service-link { display: flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-small); font-weight: var(--font-weight-medium); }
 
 .service-band {
-  padding: clamp(var(--space-4), 4vw, var(--space-12));
+  padding: var(--space-4);
   border: var(--border-width) solid var(--service-border);
   border-radius: var(--radius-panel);
 }
@@ -220,7 +221,7 @@
 }
 
 .service-workflow .section-heading :is(h2, p) { color: var(--color-white); }
-.service-tab-experience { display: grid; gap: var(--space-3); min-inline-size: 0; }
+.service-tab-experience { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); min-inline-size: 0; }
 .service-management .service-tab-experience .tabs { justify-content: start; }
 .service-workflow > .container > .service-tab-experience { inline-size: 100%; max-inline-size: calc(var(--container-max) * .8); margin-inline: auto; }
 .service-workflow .tabs { border-radius: var(--radius-small); }
@@ -307,6 +308,24 @@
   .service-float--request { inset: 27% auto auto -10rem; max-inline-size: 11.5rem; }
   .service-float--owner { inset: 61% -9rem auto auto; max-inline-size: 10rem; }
   .service-float--check { inset: 4% max(-6%, -3rem) auto auto; }
+}
+
+@media (width >= 480px) {
+  .service-band { padding: var(--space-6); }
+}
+
+@media (width >= 768px) {
+  .service-stats > div { padding: 0.625rem; }
+  .service-band { padding: 2.25rem; }
+}
+
+@media (width >= 1024px) {
+  .service-stats > div { padding: 0.9375rem; }
+  .service-band { padding: var(--space-12); }
+}
+
+@media (width >= 1440px) {
+  .service-stats > div { padding: var(--space-4); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

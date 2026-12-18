@@ -14,46 +14,84 @@ body {
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  overflow-wrap: anywhere;
   color: var(--color-text);
 }
 
 :where(h1, h2, h3, h4, h5, h6, .text-h1, .text-h2, .text-h3, .text-h4, .text-h5, .text-h6) {
   color: var(--color-heading);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-heading);
 }
 
 :where(h1, .text-h1) {
   font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
   line-height: var(--line-height-display);
 }
 
-:where(h2, .text-h2) { font-size: var(--font-size-h2); }
-:where(h3, .text-h3) { font-size: var(--font-size-h3); }
-:where(h4, .text-h4) { font-size: var(--font-size-h4); }
-:where(h5, .text-h5) { font-size: var(--font-size-h5); }
+:where(h2, .text-h2) {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-section);
+}
+
+:where(h3, .text-h3) {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+:where(h4, .text-h4) {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+:where(h5, .text-h5) {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading);
+  letter-spacing: -0.025em;
+}
 
 :where(h6, .text-h6) {
   font-size: var(--font-size-h6);
-  line-height: var(--line-height-body);
-  letter-spacing: normal;
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-body);
 }
 
 :where(.text-body) { font-size: var(--font-size-body); }
-:where(.text-lead) { font-size: var(--font-size-lead); }
-:where(small, .text-small) { font-size: var(--font-size-small); }
+:where(.text-lead, .license-hero-copy h1 + p.measure, .service-hero-copy h1 + p.measure) {
+  font-size: var(--font-size-lead);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-lead);
+}
+
+:where(small, .text-small) {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
 :where(.text-muted) { color: var(--color-text-muted); }
 :where(.text-nav) {
   font-size: var(--font-size-nav);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-small);
+  letter-spacing: var(--letter-spacing-nav);
 }
 
 :where(.text-label) {
   font-size: var(--font-size-label);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-small);
   letter-spacing: var(--letter-spacing-label);
 }
 
-:where(strong, b) { font-weight: var(--font-weight-semibold); }
+:where(strong, b) { font-weight: var(--font-weight-medium); }
 :where(.measure) { max-inline-size: var(--measure); }

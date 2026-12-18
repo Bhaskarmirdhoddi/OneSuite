@@ -1,6 +1,5 @@
 .helpdesk-hero-lead {
   color: var(--color-heading);
-  font-weight: var(--font-weight-semibold);
 }
 
 .helpdesk-preview__title { padding: 0; }
@@ -12,18 +11,21 @@
   border: var(--border-width) solid var(--color-line-subtle);
   border-radius: var(--radius-small);
   background: var(--color-white);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
 }
 
 .helpdesk-conversation__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-3);
   border-block-end: var(--border-width) solid var(--color-line-subtle);
 }
 
-.helpdesk-conversation__header small { display: block; font-size: var(--font-size-micro); }
-.helpdesk-conversation__header .status { margin-inline-start: auto; white-space: nowrap; }
+.helpdesk-conversation__header small { display: block; font-size: var(--font-size-micro); line-height: var(--line-height-micro); }
+.helpdesk-conversation__header .status { margin-inline-start: auto; }
 .helpdesk-conversation strong { color: var(--color-heading); }
 
 .helpdesk-avatar {
@@ -43,7 +45,7 @@
   display: grid;
   align-content: center;
   gap: var(--space-3);
-  padding: clamp(var(--space-2), 2vw, var(--space-6));
+  padding: var(--preview-padding);
   min-block-size: 11rem;
 }
 
@@ -60,7 +62,7 @@
 .helpdesk-message--employee { justify-self: end; background: var(--color-lavender); }
 .helpdesk-message--agent { justify-self: start; }
 .helpdesk-message :is(strong, small) { display: flex; align-items: center; gap: var(--space-1); }
-.helpdesk-message small { color: var(--color-primary-hover); font-size: var(--font-size-micro); }
+.helpdesk-message small { color: var(--color-primary-hover); font-size: var(--font-size-micro); line-height: var(--line-height-micro); }
 .helpdesk-page .helpdesk-message svg { inline-size: var(--space-4); block-size: var(--space-4); color: var(--color-primary); }
 
 .helpdesk-features { padding-block-start: var(--section-space); }

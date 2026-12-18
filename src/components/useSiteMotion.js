@@ -18,11 +18,19 @@ export function useSiteMotion(root) {
       const stagger = seconds('--motion-stagger')
       const entrance = seconds('--motion-entrance')
       const splits = []
+      const keepInScrollRange = (instance, limitEnd) => {
+        const maxScroll = ScrollTrigger.maxScroll(instance.scroller)
+        const start = Math.max(0, Math.min(instance.start, maxScroll - 1))
+        const end = Math.max(start + 1, limitEnd ? Math.min(instance.end, maxScroll) : instance.end)
+        if (start !== instance.start || end !== instance.end) instance.setPositions(start, end)
+      }
       const enter = (trigger, start = 'top 90%') => ({
-        trigger, start: `clamp(${start})`, toggleActions: 'play none none none',
+        trigger, start, toggleActions: 'play none none none',
+        onRefresh: instance => keepInScrollRange(instance, false),
       })
       const scrub = (trigger, start, end, smoothing = .8) => ({
-        trigger, start: `clamp(${start})`, end: `clamp(${end})`, scrub: smoothing,
+        trigger, start, end, scrub: smoothing,
+        onRefresh: instance => keepInScrollRange(instance, true),
       })
 
       const slide = (targets, settings = {}) => {

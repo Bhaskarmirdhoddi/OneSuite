@@ -31,24 +31,37 @@
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --font-size-h1: clamp(2.5rem, 1.73rem + 3.28vw, 4.5rem);
-  --font-size-h2: clamp(2.25rem, 1.82rem + 1.85vw, 3.375rem);
-  --font-size-h3: clamp(1.875rem, 1.63rem + 1.03vw, 2.5rem);
-  --font-size-split-heading: clamp(2.25rem, 1.95rem + 1.35vw, 3rem);
-  --font-size-h4: clamp(1.375rem, 1.33rem + 0.21vw, 1.5rem);
-  --font-size-h5: clamp(1.125rem, 1.08rem + 0.21vw, 1.25rem);
-  --font-size-h6: var(--font-size-h5);
-  --font-size-body: clamp(1rem, 0.95rem + 0.21vw, 1.125rem);
-  --font-size-lead: var(--font-size-h5);
-  --font-size-small: clamp(0.875rem, 0.83rem + 0.21vw, 1rem);
-  --font-size-nav: var(--font-size-small);
-  --font-size-button: var(--font-size-body);
-  --font-size-label: var(--font-size-small);
-  --line-height-display: 1.1;
-  --line-height-heading: 1.2;
-  --line-height-body: 1.5;
+  --font-size-h1: 2rem;
+  --font-size-h2: 1.75rem;
+  --font-size-h3: 1.25rem;
+  --font-size-h4: 1.125rem;
+  --font-size-h5: 1rem;
+  --font-size-h6: 0.875rem;
+  --font-size-body: 0.9375rem;
+  --font-size-lead: 1rem;
+  --font-size-section-copy: 0.9375rem;
+  --font-size-small: 0.75rem;
+  --font-size-micro: 0.75rem;
+  --font-size-nav: 0.8125rem;
+  --font-size-button: 0.8125rem;
+  --font-size-label: 0.75rem;
+  --font-size-tab: 0.875rem;
+  --font-size-brand: 1.25rem;
+  --font-size-wordmark: 4.25rem;
+  --font-size-metric: 1.75rem;
+  --font-size-diagram-label: 0.6875rem;
+  --line-height-display: 1.12;
+  --line-height-section: 1.15;
+  --line-height-tab: 1.2;
+  --line-height-heading: 1.25;
+  --line-height-body: 1.55;
+  --line-height-small: 1.4;
+  --line-height-micro: 1.33;
+  --letter-spacing-body: -0.01em;
+  --letter-spacing-lead: -0.0125rem;
+  --letter-spacing-nav: -0.00875rem;
   --letter-spacing-heading: -0.02em;
-  --letter-spacing-label: 0.04em;
+  --letter-spacing-label: -0.01em;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -62,19 +75,19 @@
   --space-16: 4rem;
 
   --container-max: 84.375rem;
-  --container-padding: clamp(var(--space-4), 3vw, var(--space-8));
+  --container-padding: var(--space-4);
   --measure: 62ch;
-  --section-space: clamp(2.1875rem, 1.35rem + 3.59vw, 4.375rem);
-  --grid-gap: clamp(var(--space-4), 2.2vw, 1.875rem);
+  --section-space: 2.1875rem;
+  --grid-gap: var(--space-4);
   --border-width: 1px;
   --radius-small: var(--space-2);
 
   --button-radius: 3.75rem;
   --button-min-height: 2.75rem;
   --button-padding-inline: 1.5625rem;
-  --button-padding-block: clamp(var(--space-3), 1.5vw, var(--space-5));
+  --button-padding-block: var(--space-3);
   --button-disabled-opacity: 0.58;
-  --card-radius: clamp(var(--space-4), 2vw, var(--space-5));
+  --card-radius: var(--space-4);
   --card-padding: var(--grid-gap);
   --shadow-card: 0 var(--space-1) var(--space-4) var(--color-shadow);
   --shadow-card-hover: 0 var(--space-2) var(--space-8) var(--color-shadow);
@@ -108,12 +121,14 @@
     radial-gradient(ellipse at 50% 46%, var(--color-sky-light), transparent 70%),
     linear-gradient(130deg, color-mix(in srgb, var(--color-border) 51%, var(--color-tint)), var(--color-lavender));
   --shadow-panel: 0 var(--space-5) var(--space-16) var(--color-shadow-ink);
-  --radius-panel: clamp(var(--space-4), 2.2vw, var(--space-8));
-  --header-height: clamp(4.25rem, 7.2vw, 6.5rem);
-  --page-edge: clamp(var(--space-1), .7vw, var(--space-3));
-  --section-gap: clamp(var(--space-6), 4vw, var(--space-12));
-  --font-size-micro: 0.75rem;
-  --font-size-brand: clamp(1.375rem, 1.12rem + 1.1vw, 2rem);
+  --radius-panel: var(--space-4);
+  --header-height: 4.25rem;
+  --page-edge: var(--space-1);
+  --section-gap: var(--space-6);
+  --preview-padding: var(--space-2);
+  --workspace-padding: var(--space-3);
+  --showcase-padding: var(--space-3);
+  --product-stage-space: var(--space-8);
   --icon-size: 1.25rem;
   --icon-tile: 2.625rem;
   --motion-entrance: 1000ms;
@@ -123,4 +138,115 @@
   --motion-button-sweep: 700ms;
   --motion-marquee: 40s;
   --ease-out-quad: cubic-bezier(.25, .46, .45, .94);
+}
+
+@media (width >= 480px) {
+  :root {
+    --container-padding: var(--space-5);
+    --section-space: 2.75rem;
+    --preview-padding: var(--space-3);
+    --showcase-padding: 0.875rem;
+
+    --font-size-h1: 2.25rem;
+    --font-size-h2: 1.875rem;
+    --font-size-h3: 1.375rem;
+    --font-size-h4: 1.25rem;
+    --font-size-h5: 1.0625rem;
+    --font-size-h6: 0.9375rem;
+    --font-size-lead: 1.0625rem;
+    --font-size-section-copy: 1rem;
+    --font-size-small: 0.8125rem;
+    --font-size-nav: 0.875rem;
+    --font-size-button: 0.875rem;
+    --font-size-label: 0.8125rem;
+    --font-size-tab: 0.9375rem;
+    --font-size-wordmark: 6rem;
+    --font-size-diagram-label: 0.75rem;
+  }
+}
+
+@media (width >= 768px) {
+  :root {
+    --container-padding: var(--space-6);
+    --section-space: 3.375rem;
+    --grid-gap: var(--space-5);
+    --button-padding-block: 0.875rem;
+    --card-radius: 1.125rem;
+    --radius-panel: var(--space-5);
+    --page-edge: 0.375rem;
+    --section-gap: 2.25rem;
+    --preview-padding: var(--space-4);
+    --workspace-padding: var(--space-4);
+    --showcase-padding: var(--space-5);
+    --product-stage-space: 2.75rem;
+
+    --font-size-h1: 2.75rem;
+    --font-size-h2: 2.25rem;
+    --font-size-h3: 1.5rem;
+    --font-size-h4: 1.375rem;
+    --font-size-h5: 1.125rem;
+    --font-size-h6: 1rem;
+    --font-size-body: 1rem;
+    --font-size-lead: 1.125rem;
+    --font-size-tab: 1rem;
+    --font-size-wordmark: 6.4125rem;
+    --font-size-metric: 2rem;
+    --font-size-diagram-label: 0.8125rem;
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+    --container-padding: var(--space-8);
+    --section-space: 4.125rem;
+    --grid-gap: 1.75rem;
+    --button-padding-block: var(--space-5);
+    --card-radius: var(--space-5);
+    --radius-panel: 1.75rem;
+    --header-height: 5.5rem;
+    --page-edge: 0.5625rem;
+    --section-gap: var(--space-12);
+    --preview-padding: var(--space-6);
+    --workspace-padding: var(--space-6);
+    --showcase-padding: 1.75rem;
+    --product-stage-space: var(--space-16);
+
+    --font-size-h1: 3.5rem;
+    --font-size-h2: 2.625rem;
+    --font-size-h3: 1.75rem;
+    --font-size-h4: 1.5rem;
+    --font-size-h5: 1.1875rem;
+    --font-size-h6: 1.0625rem;
+    --font-size-lead: 1.1875rem;
+    --font-size-section-copy: 1.125rem;
+    --font-size-small: 0.875rem;
+    --font-size-micro: 0.8125rem;
+    --font-size-nav: 0.9375rem;
+    --font-size-button: 0.9375rem;
+    --font-size-label: 0.875rem;
+    --font-size-tab: 1.0625rem;
+    --font-size-diagram-label: 0.875rem;
+  }
+}
+
+@media (width >= 1440px) {
+  :root {
+    --section-space: 7.5rem;
+    --grid-gap: 3.75rem;
+    --radius-panel: var(--space-8);
+    --header-height: 6.5rem;
+    --page-edge: var(--space-3);
+    --showcase-padding: var(--space-8);
+
+    --font-size-h1: 4rem;
+    --font-size-h2: 3rem;
+    --font-size-h3: 1.875rem;
+    --font-size-h4: 1.625rem;
+    --font-size-h5: 1.25rem;
+    --font-size-h6: 1.125rem;
+    --font-size-body: 1.0625rem;
+    --font-size-lead: 1.25rem;
+    --font-size-nav: 1rem;
+    --font-size-tab: 1.125rem;
+  }
 }
